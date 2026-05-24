@@ -1,0 +1,33 @@
+name: Autograding Workflow
+
+# Визначаємо, коли запускатиметься воркфлоу
+on:
+  push:
+    branches:
+      - main # 
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Завантажуємо код репозиторію
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Налаштовуємо Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Рекомендована LTS версія 
+
+      # 3. Встановлюємо залежності
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Запускаємо тести
+      - name: Run tests
+        run: npm test # Або 'node --test'
